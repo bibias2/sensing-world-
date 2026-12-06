@@ -68,7 +68,7 @@ p{margin:0 0 1em;color:var(--body)}
 
 /* ---------- cover ---------- */
 .cover{position:relative;height:calc(100svh - var(--nav-h));min-height:520px;overflow:hidden;background:var(--night);color:#fff}
-.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14)} /* the source video has thin black bars; the zoom hides them */
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,30,.05) 40%,rgba(10,14,30,.55) 100%)}
 .cover-in{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(28px,6vh,64px);z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .cover h1{font:500 clamp(40px,8vw,112px)/.95 var(--mono);letter-spacing:.06em;margin:0}
@@ -130,6 +130,7 @@ p{margin:0 0 1em;color:var(--body)}
 .duo>*,.trio>*{border-radius:6px;overflow:hidden;background:var(--paper)}
 .duo img,.duo video,.trio img,.trio video{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
 
+.duo.wide video{aspect-ratio:auto;height:auto}
 .use{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(48px,7vw,96px)}
 .use.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .use.flip .use-media{order:2}
