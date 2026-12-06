@@ -26,7 +26,14 @@
       tabs.forEach(a => {
         const on = a.getAttribute('href') === '#' + e.target.id;
         a.classList.toggle('on', on);
-        if (on) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        // Keep the active tab visible inside the tab strip only.
+        // (scrollIntoView here also moved the whole page while you were scrolling — that was the jump.)
+        if (on) {
+          const strip = a.parentElement;
+          const l = a.offsetLeft, r = l + a.offsetWidth;
+          if (l < strip.scrollLeft) strip.scrollLeft = l - 12;
+          else if (r > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = r - strip.clientWidth + 12;
+        }
       });
     });
   }, { rootMargin: '-45% 0px -50% 0px' });

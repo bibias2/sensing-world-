@@ -23,8 +23,9 @@
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 8px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--sans);overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+html{scroll-padding-top:calc(var(--nav-h) + 8px);-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;overscroll-behavior-x:none;background:var(--bg);color:var(--ink);font:17px/1.7 var(--sans);overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 img,video{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -165,7 +166,7 @@ details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
 .g-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
 .g-btn:hover{border-color:var(--ink)}
 .g-btn svg{width:18px;height:18px}
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:10px;
+.strip{overscroll-behavior-x:contain;touch-action:pan-x pan-y;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:10px;
   margin:0 calc(-1 * var(--gut));padding-left:var(--gut);padding-right:var(--gut);scroll-padding-left:var(--gut)}
 .strip figure{flex:0 0 auto;margin:0;scroll-snap-align:start;width:clamp(240px,30vw,400px)}
 .strip figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--paper)}
@@ -180,7 +181,7 @@ details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
 .foot b{color:var(--ink);font-weight:500}
 
 /* ---------- reveal on scroll ---------- */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transition:opacity .6s ease}
 .rv.in{opacity:1;transform:none}
 .no-js .rv{opacity:1;transform:none}
 
